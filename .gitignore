@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+e2e-artifacts/
+playwright-report/
+test-results/
+.ox-run/

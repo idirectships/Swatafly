@@ -1,0 +1,32 @@
+# Swat-a-fly
+
+> High-energy WebXR VR & desktop 3D fly-swatting arcade simulator built with
+> React 19, Three.js (@react-three/fiber), and @react-three/xr. Targets Meta
+> Quest (WebXR) with a full desktop mouse/keyboard fallback.
+
+## Links
+
+- https://github.com/idirectships/Swatafly — Open-source repository (MIT)
+- https://github.com/idirectships/Swatafly/blob/main/README.md — Full readme: quickstart, controls, weapons, enemies, environments
+
+## Gameplay summary
+
+Single-player fly-swatting across 5 interactive environments (Kitchen, Picnic,
+Space, China Shop, and AR Passthrough). Unlock 10 escalating weapons via score,
+combo, and boss milestones. Enemy types include Normal, Speedy, Tank, Giant,
+Boss, Butterfly (penalty), and Wasp. Chain rapid hits to build combo multipliers.
+
+## Controls
+
+- Meta Quest / WebXR: swing controllers to swat, trigger to interact with 3D menus, thumbstick for snap/smooth turning
+- Desktop: click to swat, drag to orbit camera, HUD buttons for venue & weapon switching, quick mute toggle, `P` for perf overlay
+- Keyboard / Assistive Tech: visible DOM `START GAME` button (Enter/Space operable), live ARIA captions, colorblind-safe palette, reduce-flashing mode
+
+## Stack & Privacy
+
+React 19, Three.js (@react-three/fiber, @react-three/drei), @react-three/xr,
+Zustand, Tailwind CSS v4, Vite, TypeScript. Tests: Vitest; E2E: Playwright
+(`npm run e2e`). License: MIT. Bundled font: Inter (SIL OFL 1.1,
+`public/fonts/OFL.txt`). Zero accounts, zero analytics, zero external runtime
+network requests (procedural IBL lighting + Web Audio synthesis); settings
+persist locally in `localStorage`.

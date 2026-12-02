@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+
+jobs:
+  ci:
+    name: typecheck / lint / test / build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser, virtual-XR, and no-WebXR E2E
+        run: npm run e2e
+
+      - name: Retain bounded controller readiness diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: controller-pose-readiness-ci
+          path: e2e-artifacts/test-results/**/initial-controller-pose-readiness.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Retain E2E failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-evidence-ci
+          path: e2e-artifacts/
+          if-no-files-found: ignore
+          retention-days: 14

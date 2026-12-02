@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: swatafly
+    runtime: static
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), xr-spatial-tracking=(self)
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
